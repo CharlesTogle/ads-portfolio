@@ -10,7 +10,6 @@ export interface ReelVariant {
 export type ShowcaseVerticalGroup = "food" | "desserts" | "home";
 
 export type ShowcaseSlug =
-  | "frozify"
   | "kanto-wings"
   | "narra-loom"
   | "tala-florals"
@@ -69,61 +68,6 @@ export const STUDIO = {
 } as const;
 
 export const SHOWCASE_BRANDS: Record<ShowcaseSlug, ShowcaseBrand> = {
-  frozify: {
-    slug: "frozify",
-    brand: "Frozify",
-    verticalGroup: "desserts",
-    language: "English",
-    specLabel: "Spec commercial",
-    handle: "@frzfy.mnl",
-    tagline: "A Flavorful Canvas",
-    category: "Local F&B · Villamor Pasay & Cavite",
-    location: "Pasay & Cavite",
-    summary:
-      "Built from one store cup photo. The cup logo stays sharp through the animation, with promo type added after render and two opening hooks.",
-    rawPackshot: "/media/frozify-raw-packshot.jpg",
-    defaultVariantId: "final",
-    specs: [
-      { label: "Input", value: "1 store cup photo" },
-      { label: "Format", value: "1080x1920 · 30fps" },
-      { label: "Loudness", value: "-14 LUFS · 48kHz" },
-      { label: "Cuts", value: "Final · Clean · 2 Hooks" },
-    ],
-    variants: [
-      {
-        id: "final",
-        label: "Final Ad",
-        openingLine: "NEW YEAR 2027 CUT",
-        angle: "Full motion, typography, and audio mix",
-        src: "/media/frozify-ny2027.mp4",
-        poster: "/media/frozify-ny2027-poster.jpg",
-      },
-      {
-        id: "clean",
-        label: "Clean Motion",
-        openingLine: "TEXTLESS MASTER",
-        angle: "Raw animated motion before promo overlays",
-        src: "/media/frozify-clean.mp4",
-        poster: "/media/frozify-clean-poster.jpg",
-      },
-      {
-        id: "hook-a",
-        label: "Hook A",
-        openingLine: "START 2027 SWEET.",
-        angle: "Seasonal impulse opener",
-        src: "/media/frozify-hook-a.mp4",
-        poster: "/media/frozify-hook-a-poster.jpg",
-      },
-      {
-        id: "hook-b",
-        label: "Hook B",
-        openingLine: "PASAY & CAVITE'S 2027 CRAVING.",
-        angle: "Local Pasay & Cavite opener",
-        src: "/media/frozify-hook-b.mp4",
-        poster: "/media/frozify-hook-b-poster.jpg",
-      },
-    ],
-  },
   "kanto-wings": {
     slug: "kanto-wings",
     brand: "Kanto Wing House",

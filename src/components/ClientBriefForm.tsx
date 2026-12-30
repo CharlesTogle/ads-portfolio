@@ -196,7 +196,7 @@ export function ClientBriefForm() {
                 type="text"
                 value={brandName}
                 onChange={(event) => setBrandName(event.target.value)}
-                placeholder="Frozify, SkinLab PH, Kape Co."
+                placeholder="SkinLab PH, Kape Co., Brew Haus"
                 className="hig-motion mt-2 min-h-[48px] w-full rounded-[14px] border border-black/[0.12] bg-[#F5F5F7] px-4 text-[15px] text-[#1D1D1F] placeholder:text-[#5C5C61] focus:border-[#1D1D1F] focus:bg-white focus:outline-none"
               />
             </div>

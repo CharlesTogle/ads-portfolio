@@ -34,8 +34,8 @@ export default function HomePage() {
               </p>
 
               <p className="tabular-nums mt-6 text-[14px] font-medium text-[#424245]">
-                7 vertical reels across 6 niches · EN &amp; Tagalog · Starting at
-                ₱10,000
+                6 vertical reels across 6 niches · EN &amp; Tagalog VO · Starting
+                at ₱10,000
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -49,7 +49,7 @@ export default function HomePage() {
                   href="#work"
                   className="hig-motion inline-flex min-h-[50px] items-center justify-center rounded-full border border-black/[0.12] bg-white px-7 text-[15px] font-medium text-[#1D1D1F] hover:border-black/25 hover:bg-[#F5F5F7] active:scale-[0.98]"
                 >
-                  Watch all 7 reels
+                  Watch all 6 reels
                 </a>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-[1120px] px-6 sm:px-8">
             <h2 className="max-w-[700px] text-[32px] font-semibold leading-[1.1] text-[#1D1D1F] sm:text-[44px]">
-              Seven vertical commercials across six niches
+              Six vertical commercials across six niches
             </h2>
 
             <StudioReelGallery />

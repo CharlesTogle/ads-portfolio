@@ -21,9 +21,9 @@ const FILTER_OPTIONS: { id: FilterGroup; label: string }[] = [
 
 export function StudioReelGallery() {
   const [activeGroup, setActiveGroup] = useState<FilterGroup>("all");
-  const [activeSlug, setActiveSlug] = useState<ShowcaseSlug>("frozify");
+  const [activeSlug, setActiveSlug] = useState<ShowcaseSlug>("kanto-wings");
   const [activeVariantId, setActiveVariantId] = useState<string>(
-    SHOWCASE_BRANDS.frozify.defaultVariantId
+    SHOWCASE_BRANDS["kanto-wings"].defaultVariantId
   );
 
   const filteredBrands =
@@ -81,11 +81,11 @@ export function StudioReelGallery() {
         })}
       </div>
 
-      {/* Interactive 7-Brand Poster Selector Strip */}
+      {/* Interactive 6-Brand Poster Selector Strip */}
       <div
         role="region"
         aria-label="Select a commercial"
-        className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-7"
+        className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6"
       >
         {filteredBrands.map((brand) => {
           const isSelected = brand.slug === activeBrand.slug;
@@ -238,45 +238,20 @@ export function StudioReelGallery() {
               </div>
             </div>
 
-            {/* Bottom 4-item Spec Grid (+ Compact Raw Packshot for Frozify) */}
+            {/* Bottom 4-item Spec Grid */}
             <div className="mt-7 border-t border-black/[0.08] pt-6">
-              {activeBrand.rawPackshot ? (
-                <div className="grid items-center gap-6 sm:grid-cols-[104px_1fr]">
-                  <div className="w-[104px] overflow-hidden rounded-[16px] border border-black/[0.08] bg-[#F5F5F7]">
-                    <img
-                      src={activeBrand.rawPackshot}
-                      alt={`${activeBrand.brand} source store cup photo`}
-                      className="aspect-[3/4] w-full object-cover"
-                    />
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+                {activeBrand.specs.map((spec) => (
+                  <div key={spec.label}>
+                    <dt className="text-[12px] font-medium text-[#5C5C61]">
+                      {spec.label}
+                    </dt>
+                    <dd className="tabular-nums mt-0.5 text-[14px] font-medium text-[#1D1D1F]">
+                      {spec.value}
+                    </dd>
                   </div>
-
-                  <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
-                    {activeBrand.specs.map((spec) => (
-                      <div key={spec.label}>
-                        <dt className="text-[12px] font-medium text-[#5C5C61]">
-                          {spec.label}
-                        </dt>
-                        <dd className="tabular-nums mt-0.5 text-[14px] font-medium text-[#1D1D1F]">
-                          {spec.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ) : (
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-                  {activeBrand.specs.map((spec) => (
-                    <div key={spec.label}>
-                      <dt className="text-[12px] font-medium text-[#5C5C61]">
-                        {spec.label}
-                      </dt>
-                      <dd className="tabular-nums mt-0.5 text-[14px] font-medium text-[#1D1D1F]">
-                        {spec.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+                ))}
+              </dl>
             </div>
           </div>
         </div>
