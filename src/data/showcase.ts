@@ -14,8 +14,7 @@ export type ShowcaseSlug =
   | "narra-loom"
   | "tala-florals"
   | "gatas-creamery"
-  | "mang-lito-tapsi"
-  | "velvet-swirl";
+  | "mang-lito-tapsi";
 
 export interface ShowcaseBrand {
   slug: ShowcaseSlug;
@@ -250,43 +249,6 @@ export const SHOWCASE_BRANDS: Record<ShowcaseSlug, ShowcaseBrand> = {
         angle: "Late-night hunger opener",
         src: "/media/mang-lito-tapsi-hook-b.mp4",
         poster: "/media/mang-lito-tapsi-hook-b-poster.jpg",
-      },
-    ],
-  },
-  "velvet-swirl": {
-    slug: "velvet-swirl",
-    brand: "Velvet Swirl",
-    verticalGroup: "desserts",
-    language: "Taglish + EN",
-    specLabel: "Spec commercial",
-    handle: "@velvetswirl.ph",
-    category: "Artisanal Greek Frozen Yogurt · BGC & Makati",
-    location: "BGC & Makati",
-    summary:
-      "One 10-second froyo commercial tested with two different 3-second openings against the same footage and Foley audio.",
-    defaultVariantId: "hook-a",
-    specs: [
-      { label: "Runtime", value: "10.0s" },
-      { label: "Format", value: "1080x1920 · 30fps" },
-      { label: "Loudness", value: "-14 LUFS · 48kHz" },
-      { label: "Language", value: "Taglish + EN VO · Foley" },
-    ],
-    variants: [
-      {
-        id: "hook-a",
-        label: "Hook A",
-        openingLine: "NOT YOUR MALL FROYO.",
-        angle: "Category contrast opener",
-        src: "/media/velvet-swirl-hook-a.mp4",
-        poster: "/media/velvet-swirl-hook-a-poster.jpg",
-      },
-      {
-        id: "hook-b",
-        label: "Hook B",
-        openingLine: "WHY PEOPLE LINE UP 45 MINS FOR THIS.",
-        angle: "Queue proof opener",
-        src: "/media/velvet-swirl-hook-b.mp4",
-        poster: "/media/velvet-swirl-hook-b-poster.jpg",
       },
     ],
   },

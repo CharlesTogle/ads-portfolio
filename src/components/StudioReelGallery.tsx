@@ -81,11 +81,11 @@ export function StudioReelGallery() {
         })}
       </div>
 
-      {/* Interactive 6-Brand Poster Selector Strip */}
+      {/* Interactive 5-Brand Poster Selector Strip */}
       <div
         role="region"
         aria-label="Select a commercial"
-        className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6"
+        className="-mx-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5"
       >
         {filteredBrands.map((brand) => {
           const isSelected = brand.slug === activeBrand.slug;

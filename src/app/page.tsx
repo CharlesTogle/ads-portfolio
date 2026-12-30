@@ -13,7 +13,7 @@ import {
 } from "@/data/showcase";
 
 export default function HomePage() {
-  const velvetSwirl = SHOWCASE_BRANDS["velvet-swirl"];
+  const heroReel = SHOWCASE_BRANDS["narra-loom"];
 
   return (
     <div className="min-h-screen bg-white text-[#1D1D1F]">
@@ -34,7 +34,7 @@ export default function HomePage() {
               </p>
 
               <p className="tabular-nums mt-6 text-[14px] font-medium text-[#424245]">
-                6 vertical reels across 6 niches · EN &amp; Tagalog VO · Starting
+                5 vertical reels across 5 niches · EN &amp; Tagalog VO · Starting
                 at ₱10,000
               </p>
 
@@ -49,7 +49,7 @@ export default function HomePage() {
                   href="#work"
                   className="hig-motion inline-flex min-h-[50px] items-center justify-center rounded-full border border-black/[0.12] bg-white px-7 text-[15px] font-medium text-[#1D1D1F] hover:border-black/25 hover:bg-[#F5F5F7] active:scale-[0.98]"
                 >
-                  Watch all 6 reels
+                  Watch all 5 reels
                 </a>
               </div>
             </div>
@@ -59,9 +59,9 @@ export default function HomePage() {
               className="flex scroll-mt-24 justify-center lg:justify-end"
             >
               <ReelPlayer
-                brandName={velvetSwirl.brand}
-                variants={velvetSwirl.variants}
-                defaultVariantId={velvetSwirl.defaultVariantId}
+                brandName={heroReel.brand}
+                variants={heroReel.variants}
+                defaultVariantId={heroReel.defaultVariantId}
                 priority
               />
             </div>
@@ -75,7 +75,7 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-[1120px] px-6 sm:px-8">
             <h2 className="max-w-[700px] text-[32px] font-semibold leading-[1.1] text-[#1D1D1F] sm:text-[44px]">
-              Six vertical commercials across six niches
+              Five vertical commercials across five niches
             </h2>
 
             <StudioReelGallery />
