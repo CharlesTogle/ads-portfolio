@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { GlassNav } from "@/components/GlassNav";
 import { ReelPlayer } from "@/components/ReelPlayer";
-import { VelvetSwirlShowcase } from "@/components/VelvetSwirlShowcase";
+import { StudioReelGallery } from "@/components/StudioReelGallery";
+import { RevenueDiscoverySection } from "@/components/RevenueDiscoverySection";
 import { PackageSelectButton } from "@/components/PackageSelectButton";
 import { ClientBriefForm } from "@/components/ClientBriefForm";
 import {
@@ -14,7 +14,6 @@ import {
 
 export default function HomePage() {
   const velvetSwirl = SHOWCASE_BRANDS["velvet-swirl"];
-  const frozify = SHOWCASE_BRANDS["frozify"];
 
   return (
     <div className="min-h-screen bg-white text-[#1D1D1F]">
@@ -35,7 +34,8 @@ export default function HomePage() {
               </p>
 
               <p className="tabular-nums mt-6 text-[14px] font-medium text-[#424245]">
-                1080x1920 · -14 LUFS audio · Starting at ₱10,000
+                7 vertical reels across 6 niches · EN &amp; Tagalog · Starting at
+                ₱10,000
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -49,7 +49,7 @@ export default function HomePage() {
                   href="#work"
                   className="hig-motion inline-flex min-h-[50px] items-center justify-center rounded-full border border-black/[0.12] bg-white px-7 text-[15px] font-medium text-[#1D1D1F] hover:border-black/25 hover:bg-[#F5F5F7] active:scale-[0.98]"
                 >
-                  Watch the reels
+                  Watch all 7 reels
                 </a>
               </div>
             </div>
@@ -62,98 +62,34 @@ export default function HomePage() {
                 brandName={velvetSwirl.brand}
                 variants={velvetSwirl.variants}
                 defaultVariantId={velvetSwirl.defaultVariantId}
-                externalVariantEvent="ads:hero-velvet-variant"
                 priority
               />
             </div>
           </div>
         </section>
 
-        {/* Recent Work */}
+        {/* Studio Reel Gallery */}
         <section
           id="work"
           className="scroll-mt-24 border-y border-black/[0.08] bg-[#F5F5F7] py-20 sm:py-24"
         >
           <div className="mx-auto max-w-[1120px] px-6 sm:px-8">
-            <h2 className="max-w-[640px] text-[32px] font-semibold leading-[1.1] text-[#1D1D1F] sm:text-[44px]">
-              Recent vertical commercials
+            <h2 className="max-w-[700px] text-[32px] font-semibold leading-[1.1] text-[#1D1D1F] sm:text-[44px]">
+              Seven vertical commercials across six niches
             </h2>
 
-            <div className="mt-10 space-y-8">
-              {/* Showcase 1: Frozify - Raw Packshot to Animated Commercial */}
-              <article className="rounded-[28px] border border-black/[0.08] bg-white p-6 sm:p-10">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.08] pb-6">
-                  <div>
-                    <p className="text-[13px] font-medium text-[#5C5C61]">
-                      {frozify.category} · {frozify.handle}
-                    </p>
-                    <h3 className="mt-1 text-[28px] font-semibold leading-[1.14] text-[#1D1D1F] sm:text-[32px]">
-                      {frozify.brand}
-                    </h3>
-                  </div>
-                  <Link
-                    href={`/for/${frozify.slug}`}
-                    className="hig-motion inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-black/[0.12] px-4 text-[14px] font-medium text-[#1D1D1F] hover:border-black/25 hover:bg-[#F5F5F7] active:scale-[0.98]"
-                  >
-                    <span>Open client preview</span>
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M7 17L17 7" />
-                      <path d="M8 7h9v9" />
-                    </svg>
-                  </Link>
-                </div>
-
-                <p className="mt-5 max-w-[680px] text-[16px] leading-[1.52] text-[#424245]">
-                  {frozify.summary}
-                </p>
-
-                <div className="mt-8 grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-                  <div>
-                    <div className="overflow-hidden rounded-[22px] border border-black/[0.08] bg-[#F5F5F7]">
-                      {frozify.rawPackshot && (
-                        <img
-                          src={frozify.rawPackshot}
-                          alt="Frozify store cup photo"
-                          className="aspect-[3/4] w-full object-cover"
-                        />
-                      )}
-                    </div>
-                    <p className="mt-3 text-[13px] font-medium text-[#5C5C61]">
-                      Source: 1 store cup photo
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col items-center">
-                    <ReelPlayer
-                      brandName={frozify.brand}
-                      variants={frozify.variants}
-                      defaultVariantId={frozify.defaultVariantId}
-                    />
-                    <p className="tabular-nums mt-3 text-center text-[13px] font-medium text-[#5C5C61]">
-                      Output: 10s vertical ad · 1080x1920 · 30fps
-                    </p>
-                  </div>
-                </div>
-              </article>
-
-              {/* Showcase 2: Velvet Swirl - Dual-Hook A/B Breakdown (syncs to Hero player) */}
-              <VelvetSwirlShowcase brand={velvetSwirl} />
-            </div>
+            <StudioReelGallery />
           </div>
         </section>
 
+        {/* Ad Discovery & Revenue Economics */}
+        <RevenueDiscoverySection />
+
         {/* Production Method */}
-        <section id="method" className="scroll-mt-24 py-20 sm:py-24">
+        <section
+          id="method"
+          className="scroll-mt-24 border-t border-black/[0.08] py-20 sm:py-24"
+        >
           <div className="mx-auto max-w-[1120px] px-6 sm:px-8">
             <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
               <div>

@@ -38,7 +38,7 @@ export async function generateMetadata({
     brand.variants[0];
 
   const title = `${brand.brand} | 9:16 Spec Ad Preview`;
-  const description = `${brand.brand} vertical commercial preview by 6digits Studio. ${brand.summary}`;
+  const description = `${brand.brand} (${brand.language}) vertical commercial preview by 6digits Studio. ${brand.summary}`;
 
   return {
     title,
@@ -104,11 +104,11 @@ export default async function BrandPreviewPage({
         id="main-content"
         className="mx-auto max-w-[960px] px-5 pt-6 pb-20 sm:px-8 sm:pt-12"
       >
-        <div className="grid items-start gap-8 lg:grid-cols-[0.94fr_1.06fr] lg:gap-x-14 lg:gap-y-6">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.94fr_1.06fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-5">
           {/* Single H1 in DOM: above player on mobile, right column top on desktop */}
           <div className="text-center lg:col-start-2 lg:row-start-1 lg:text-left">
             <p className="text-[13px] font-medium text-[#5C5C61]">
-              {brand.category}
+              {brand.category} · {brand.language} · {brand.specLabel}
               {brand.handle ? ` · ${brand.handle}` : ""}
             </p>
             <h1 className="mt-1 text-[30px] font-semibold leading-[1.1] text-[#1D1D1F] lg:mt-1.5 lg:text-[42px] lg:leading-[1.08]">

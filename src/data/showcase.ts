@@ -7,9 +7,23 @@ export interface ReelVariant {
   poster: string;
 }
 
+export type ShowcaseVerticalGroup = "food" | "desserts" | "home";
+
+export type ShowcaseSlug =
+  | "frozify"
+  | "kanto-wings"
+  | "narra-loom"
+  | "tala-florals"
+  | "gatas-creamery"
+  | "mang-lito-tapsi"
+  | "velvet-swirl";
+
 export interface ShowcaseBrand {
-  slug: "velvet-swirl" | "frozify";
+  slug: ShowcaseSlug;
   brand: string;
+  verticalGroup: ShowcaseVerticalGroup;
+  language: string;
+  specLabel: string;
   handle?: string;
   tagline?: string;
   category: string;
@@ -54,43 +68,13 @@ export const STUDIO = {
   year: "2026",
 } as const;
 
-export const SHOWCASE_BRANDS: Record<ShowcaseBrand["slug"], ShowcaseBrand> = {
-  "velvet-swirl": {
-    slug: "velvet-swirl",
-    brand: "Velvet Swirl",
-    category: "Artisanal Greek Frozen Yogurt",
-    location: "Spec commercial · F&B",
-    summary:
-      "One 10-second froyo commercial tested with two different 3-second openings against the same footage and Foley audio.",
-    defaultVariantId: "hook-a",
-    specs: [
-      { label: "Runtime", value: "10.0s" },
-      { label: "Format", value: "1080x1920 · 30fps" },
-      { label: "Loudness", value: "-14 LUFS · 48kHz" },
-      { label: "Audio", value: "Taglish + EN VO · Foley" },
-    ],
-    variants: [
-      {
-        id: "hook-a",
-        label: "Hook A",
-        openingLine: "NOT YOUR MALL FROYO.",
-        angle: "Category contrast opener",
-        src: "/media/velvet-swirl-hook-a.mp4",
-        poster: "/media/velvet-swirl-hook-a-poster.jpg",
-      },
-      {
-        id: "hook-b",
-        label: "Hook B",
-        openingLine: "WHY PEOPLE LINE UP 45 MINS FOR THIS.",
-        angle: "Queue proof opener",
-        src: "/media/velvet-swirl-hook-b.mp4",
-        poster: "/media/velvet-swirl-hook-b-poster.jpg",
-      },
-    ],
-  },
+export const SHOWCASE_BRANDS: Record<ShowcaseSlug, ShowcaseBrand> = {
   frozify: {
     slug: "frozify",
     brand: "Frozify",
+    verticalGroup: "desserts",
+    language: "English",
+    specLabel: "Spec commercial",
     handle: "@frzfy.mnl",
     tagline: "A Flavorful Canvas",
     category: "Local F&B · Villamor Pasay & Cavite",
@@ -134,17 +118,241 @@ export const SHOWCASE_BRANDS: Record<ShowcaseBrand["slug"], ShowcaseBrand> = {
         id: "hook-b",
         label: "Hook B",
         openingLine: "PASAY & CAVITE'S 2027 CRAVING.",
-        angle: "Local geo-targeted opener",
+        angle: "Local Pasay & Cavite opener",
         src: "/media/frozify-hook-b.mp4",
         poster: "/media/frozify-hook-b-poster.jpg",
       },
     ],
   },
+  "kanto-wings": {
+    slug: "kanto-wings",
+    brand: "Kanto Wing House",
+    verticalGroup: "food",
+    language: "Taglish",
+    specLabel: "Spec commercial",
+    handle: "@kantowinghouse",
+    category: "Unli Wings · Marikina & Quezon City",
+    location: "Marikina & Quezon City",
+    summary:
+      "Three-beat sizzling wings commercial in Taglish. Built for barkada dining promos with a cheese-dip pull and two distinct 3-second openings.",
+    defaultVariantId: "hook-a",
+    specs: [
+      { label: "Runtime", value: "10.0s" },
+      { label: "Format", value: "1080x1920 · 30fps" },
+      { label: "Loudness", value: "-14 LUFS · 48kHz" },
+      { label: "Language", value: "Taglish VO · Foley" },
+    ],
+    variants: [
+      {
+        id: "hook-a",
+        label: "Hook A",
+        openingLine: "UNLI WINGS NA MAY LUTONG.",
+        angle: "₱299 unli opener",
+        src: "/media/kanto-wings-hook-a.mp4",
+        poster: "/media/kanto-wings-hook-a-poster.jpg",
+      },
+      {
+        id: "hook-b",
+        label: "Hook B",
+        openingLine: "SAWA SA MATABANG NA WINGS?",
+        angle: "Flavor-frustration opener",
+        src: "/media/kanto-wings-hook-b.mp4",
+        poster: "/media/kanto-wings-hook-b-poster.jpg",
+      },
+    ],
+  },
+  "narra-loom": {
+    slug: "narra-loom",
+    brand: "Narra & Loom",
+    verticalGroup: "home",
+    language: "English",
+    specLabel: "Spec commercial",
+    handle: "@narraandloom",
+    category: "Solid-Wood Furniture · Pampanga & Metro Manila",
+    location: "Pampanga & Metro Manila",
+    summary:
+      "Architectural furniture spot in English highlighting hand-joined solid narra timber and satin oil grain under warm Manila daylight.",
+    defaultVariantId: "hook-a",
+    specs: [
+      { label: "Runtime", value: "10.0s" },
+      { label: "Format", value: "1080x1920 · 30fps" },
+      { label: "Loudness", value: "-14 LUFS · 48kHz" },
+      { label: "Language", value: "English VO · Foley" },
+    ],
+    variants: [
+      {
+        id: "hook-a",
+        label: "Hook A",
+        openingLine: "BUILT FOR FIFTY YEARS.",
+        angle: "Heirloom longevity opener",
+        src: "/media/narra-loom-hook-a.mp4",
+        poster: "/media/narra-loom-hook-a-poster.jpg",
+      },
+      {
+        id: "hook-b",
+        label: "Hook B",
+        openingLine: "SKIP PARTICLEBOARD FURNITURE.",
+        angle: "Anti-flatpack contrast opener",
+        src: "/media/narra-loom-hook-b.mp4",
+        poster: "/media/narra-loom-hook-b-poster.jpg",
+      },
+    ],
+  },
+  "tala-florals": {
+    slug: "tala-florals",
+    brand: "Tala Florals",
+    verticalGroup: "home",
+    language: "EN + Taglish",
+    specLabel: "Spec commercial",
+    handle: "@talaflorals.ph",
+    category: "Boutique Flower Shop · Makati & BGC",
+    location: "Makati & BGC",
+    summary:
+      "Bilingual floral spot testing an English same-day delivery hook against a Taglish last-minute gift hook over macro dewy rose footage.",
+    defaultVariantId: "hook-a",
+    specs: [
+      { label: "Runtime", value: "10.0s" },
+      { label: "Format", value: "1080x1920 · 30fps" },
+      { label: "Loudness", value: "-14 LUFS · 48kHz" },
+      { label: "Language", value: "EN + Taglish VO · Foley" },
+    ],
+    variants: [
+      {
+        id: "hook-a",
+        label: "Hook A",
+        openingLine: "FRESH STEMS BY NOON.",
+        angle: "Same-day delivery opener",
+        src: "/media/tala-florals-hook-a.mp4",
+        poster: "/media/tala-florals-hook-a-poster.jpg",
+      },
+      {
+        id: "hook-b",
+        label: "Hook B",
+        openingLine: "HINDI PA HULI ANG SURPRISE.",
+        angle: "Last-minute Taglish rescue opener",
+        src: "/media/tala-florals-hook-b.mp4",
+        poster: "/media/tala-florals-hook-b-poster.jpg",
+      },
+    ],
+  },
+  "gatas-creamery": {
+    slug: "gatas-creamery",
+    brand: "Gatas Creamery",
+    verticalGroup: "desserts",
+    language: "Taglish",
+    specLabel: "Spec commercial",
+    handle: "@gatascreamery",
+    category: "Carabao Milk Ice Cream · Kapitolyo, Pasig",
+    location: "Kapitolyo, Pasig",
+    summary:
+      "Small-batch ice cream reel in Taglish pairing a slow salted latik pour with blank cream pints and two texture-led hooks.",
+    defaultVariantId: "hook-a",
+    specs: [
+      { label: "Runtime", value: "10.0s" },
+      { label: "Format", value: "1080x1920 · 30fps" },
+      { label: "Loudness", value: "-14 LUFS · 48kHz" },
+      { label: "Language", value: "Taglish VO · Foley" },
+    ],
+    variants: [
+      {
+        id: "hook-a",
+        label: "Hook A",
+        openingLine: "TUNAY NA GATAS NG KALABAW.",
+        angle: "Ingredient purity opener",
+        src: "/media/gatas-creamery-hook-a.mp4",
+        poster: "/media/gatas-creamery-hook-a-poster.jpg",
+      },
+      {
+        id: "hook-b",
+        label: "Hook B",
+        openingLine: "HINDI MATUBIG. SOLID CREAM.",
+        angle: "Texture contrast opener",
+        src: "/media/gatas-creamery-hook-b.mp4",
+        poster: "/media/gatas-creamery-hook-b-poster.jpg",
+      },
+    ],
+  },
+  "mang-lito-tapsi": {
+    slug: "mang-lito-tapsi",
+    brand: "Tapsi ni Mang Lito",
+    verticalGroup: "food",
+    language: "Tagalog",
+    specLabel: "Spec commercial",
+    handle: "@tapsimanglito",
+    category: "24-Hour Tapsilogan · Pasig & Sampaloc",
+    location: "Pasig & Sampaloc",
+    summary:
+      "Tagalog late-night diner commercial featuring sizzling cast-iron beef tapa, a crispy sunny-side-up yolk break, and garlic sinangag.",
+    defaultVariantId: "hook-a",
+    specs: [
+      { label: "Runtime", value: "10.0s" },
+      { label: "Format", value: "1080x1920 · 30fps" },
+      { label: "Loudness", value: "-14 LUFS · 48kHz" },
+      { label: "Language", value: "Tagalog VO · Foley" },
+    ],
+    variants: [
+      {
+        id: "hook-a",
+        label: "Hook A",
+        openingLine: "TAPSILOG NA PANALO SA BAWAT SUBO.",
+        angle: "Craving payoff opener",
+        src: "/media/mang-lito-tapsi-hook-a.mp4",
+        poster: "/media/mang-lito-tapsi-hook-a-poster.jpg",
+      },
+      {
+        id: "hook-b",
+        label: "Hook B",
+        openingLine: "GUTOM NA? TARA SA KANTO.",
+        angle: "Late-night hunger opener",
+        src: "/media/mang-lito-tapsi-hook-b.mp4",
+        poster: "/media/mang-lito-tapsi-hook-b-poster.jpg",
+      },
+    ],
+  },
+  "velvet-swirl": {
+    slug: "velvet-swirl",
+    brand: "Velvet Swirl",
+    verticalGroup: "desserts",
+    language: "Taglish + EN",
+    specLabel: "Spec commercial",
+    handle: "@velvetswirl.ph",
+    category: "Artisanal Greek Frozen Yogurt · BGC & Makati",
+    location: "BGC & Makati",
+    summary:
+      "One 10-second froyo commercial tested with two different 3-second openings against the same footage and Foley audio.",
+    defaultVariantId: "hook-a",
+    specs: [
+      { label: "Runtime", value: "10.0s" },
+      { label: "Format", value: "1080x1920 · 30fps" },
+      { label: "Loudness", value: "-14 LUFS · 48kHz" },
+      { label: "Language", value: "Taglish + EN VO · Foley" },
+    ],
+    variants: [
+      {
+        id: "hook-a",
+        label: "Hook A",
+        openingLine: "NOT YOUR MALL FROYO.",
+        angle: "Category contrast opener",
+        src: "/media/velvet-swirl-hook-a.mp4",
+        poster: "/media/velvet-swirl-hook-a-poster.jpg",
+      },
+      {
+        id: "hook-b",
+        label: "Hook B",
+        openingLine: "WHY PEOPLE LINE UP 45 MINS FOR THIS.",
+        angle: "Queue proof opener",
+        src: "/media/velvet-swirl-hook-b.mp4",
+        poster: "/media/velvet-swirl-hook-b-poster.jpg",
+      },
+    ],
+  },
 };
 
-export const BRAND_SLUGS = Object.keys(
-  SHOWCASE_BRANDS
-) as ShowcaseBrand["slug"][];
+export const BRAND_SLUGS = Object.keys(SHOWCASE_BRANDS) as ShowcaseSlug[];
+
+export const SHOWCASE_LIST: ShowcaseBrand[] = BRAND_SLUGS.map(
+  (slug) => SHOWCASE_BRANDS[slug]
+);
 
 export const METHOD_STEPS = [
   {

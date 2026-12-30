@@ -6,6 +6,7 @@ import { STUDIO } from "@/data/showcase";
 
 const NAV_LINKS = [
   { href: "#work", label: "Work" },
+  { href: "#economics", label: "Economics" },
   { href: "#method", label: "Method" },
   { href: "#pricing", label: "Pricing" },
 ] as const;
